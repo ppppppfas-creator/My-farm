@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Poultry Care - Theo dõi sức khỏe gà</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>🐔 AI Poultry Care</h1>
+        <p>
+          Theo dõi sức khỏe đàn gà theo thời gian thực, nhận tư vấn chăn nuôi từ
+          AI và tối ưu giải pháp xử lý vấn đề nhanh chóng.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <strong id="total-checks">0</strong>
+          <span>Lần đánh giá</span>
+        </div>
+        <div>
+          <strong id="avg-risk">0%</strong>
+          <span>Rủi ro trung bình</span>
+        </div>
+        <div>
+          <strong id="high-alerts">0</strong>
+          <span>Cảnh báo cao</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Thông tin theo dõi sức khỏe</h2>
+        <form id="health-form">
+          <div class="grid">
+            <label>
+              Số lượng gà
+              <input type="number" id="flockSize" min="1" value="100" required />
+            </label>
+            <label>
+              Tỷ lệ bỏ ăn (%)
+              <input type="number" id="feedDrop" min="0" max="100" value="0" />
+            </label>
+            <label>
+              Tỷ lệ chết/ngày (%)
+              <input type="number" id="mortality" min="0" max="100" value="0" />
+            </label>
+            <label>
+              Nhiệt độ chuồng (°C)
+              <input type="number" id="temperature" min="0" max="60" value="30" />
+            </label>
+            <label>
+              Độ ẩm chuồng (%)
+              <input type="number" id="humidity" min="0" max="100" value="65" />
+            </label>
+            <label>
+              Tuổi đàn (ngày)
+              <input type="number" id="age" min="1" value="21" />
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Triệu chứng quan sát</legend>
+            <div class="check-grid">
+              <label><input type="checkbox" value="ho khò khè" /> Ho khò khè</label>
+              <label><input type="checkbox" value="tiêu chảy" /> Tiêu chảy</label>
+              <label><input type="checkbox" value="xù lông" /> Xù lông, ủ rũ</label>
+              <label><input type="checkbox" value="thở gấp" /> Thở gấp</label>
+              <label><input type="checkbox" value="mào tím tái" /> Mào tím tái</label>
+              <label><input type="checkbox" value="viêm mắt" /> Viêm mắt/chảy nước mắt</label>
+            </div>
+          </fieldset>
+
+          <button type="submit">Phân tích bằng AI</button>
+        </form>
+      </section>
+
+      <section class="card" id="result-card">
+        <h2>Kết quả phân tích & giải pháp tối ưu</h2>
+        <div id="result-empty">Chưa có dữ liệu. Hãy nhập thông tin và phân tích.</div>
+        <div id="result-content" class="hidden">
+          <div class="risk-meter">
+            <div id="risk-fill"></div>
+          </div>
+          <p><strong>Mức rủi ro:</strong> <span id="risk-level"></span></p>
+          <p><strong>Chẩn đoán AI:</strong> <span id="ai-diagnosis"></span></p>
+          <h3>Giải pháp đề xuất</h3>
+          <ul id="solution-list"></ul>
+          <h3>Giải pháp tối ưu (ưu tiên cao nhất)</h3>
+          <p id="best-solution"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Lịch sử đánh giá gần đây</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Rủi ro</th>
+              <th>Chẩn đoán</th>
+              <th>Giải pháp tối ưu</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr>
+              <td colspan="4">Chưa có dữ liệu lịch sử.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <small>
+        *Lưu ý: Kết quả AI mang tính hỗ trợ quyết định. Khi có dấu hiệu dịch bệnh nghiêm trọng,
+        cần liên hệ bác sĩ thú y.
+      </small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
